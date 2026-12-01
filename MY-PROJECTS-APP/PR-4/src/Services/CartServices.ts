@@ -1,6 +1,6 @@
 import type { CartItem, ProductFetchType } from "../utils/global";
  
-const CART_URL = "http://localhost:3000/cart/";
+const CART_URL = "https://6b0ea6369c7de9cee406a09d.mockapi.io/cart/";
  
 export const getCartItems = async (): Promise<CartItem[]> => {
   try {

@@ -1,6 +1,6 @@
 import type { ProductFetchType, ProductType } from "../utils/global";
  
-const productURL = "http://localhost:3000/product/";
+const productURL = "https://6b0ea6369c7de9cee406a09d.mockapi.io/product/";
  
 export const addProduct = async (body: ProductType): Promise<boolean> => {
   try {
