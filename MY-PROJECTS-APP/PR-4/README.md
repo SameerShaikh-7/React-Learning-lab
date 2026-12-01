@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# The Analogy — Curated Heritage Timepieces
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, luxury single-page e-commerce & product management web application built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, backed by a local **JSON Server** REST API.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Curated Storefront**: Editorial luxury dark UI showcasing heritage timepieces and products.
+- **Full CRUD Product Management**: Add new products, view product details, edit existing items, and delete products.
+- **Interactive Cart System**: Add items to cart, manage quantities, and persist cart state via JSON Server.
+- **Real-time Feedback**: Toast notifications powered by `react-toastify` for all user actions.
+- **Responsive Design**: Clean, mobile-friendly layout styled with Tailwind CSS v4.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Language:** TypeScript (`.ts` / `.tsx`)
+- **Framework:** React 19 + Vite
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Routing:** React Router v7
+- **Icons & UI:** Lucide React, React Toastify
+- **Mock Backend:** JSON Server (`src/JSON/db.json`)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Getting Started (Run Locally)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Install Dependencies
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Start the Backend (JSON Server)
+Open your **first terminal** in the project root (`PR-4`) and run:
+```bash
+npx json-server --watch src/JSON/db.json --port 3000
+```
+> This starts the local REST API at `http://localhost:3000`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 3. Start the Frontend (Vite Dev Server)
+Open a **second terminal** in the same folder and run:
+```bash
+npm run dev
+```
+> Open the local URL shown in your terminal (usually `http://localhost:5173`) in your browser.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 📁 Project Structure
+
+```text
+PR-4/
+├── src/
+│   ├── components/     # Header & Footer components
+│   ├── JSON/
+│   │   └── db.json     # Local JSON Server database
+│   ├── page/           # Home, Add/Edit/View Product, Product Detail, Cart & 404 pages
+│   ├── router/         # Application routes
+│   ├── Services/       # Product & Cart API service functions
+│   └── utils/          # TypeScript types & globals
+├── package.json
+└── README.md
 ```
